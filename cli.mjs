@@ -13,10 +13,11 @@ async function run(){const args=process.argv.slice(2),cmd=args.shift()||'serve';
  if(cmd==='audit'){
  const f=args.shift();if(!f)throw Error(help);let out,fail=false;
  while(args.length){const k=args.shift();if(k==='--out'&&args.length&&!out)out=args.shift();else if(k==='--fail-on-findings')fail=true;else throw Error('Invalid or missing argument: '+k)}
- const c=JSON.parse(unbom(await read(f)));if(!c||typeof c!=='object'||Array.isArray(c))throw Error('Invalid case object');
+ const parsed=JSON.parse(unbom(await read(f))),session=parsed?.format==='cut-label-job'?parsed:null,c=session?session.case:parsed;if(!c||typeof c!=='object'||Array.isArray(c))throw Error('Invalid case object');
+ if(session&&(session.version!==1||Object.keys(c).some(k=>k.endsWith('File'))))throw Error('A saved job must be a self-contained version 1 session');
  for(const [field,kind] of Object.entries(manifest.fileFields)){if(!Object.hasOwn(c,field+'File'))continue;
  if(Object.hasOwn(c,field)||typeof c[field+'File']!=='string')throw Error('Use exactly one input for '+field);const d=await read(path.resolve(path.dirname(path.resolve(f)),c[field+'File']));c[field]=kind==='json'?JSON.parse(unbom(d)):d;delete c[field+'File']}
- const result=await analyze(c),blob=JSON.stringify(result,null,2)+'\n';if(out)await writeFile(out,blob,{flag:'wx'});else process.stdout.write(blob);
+ const result=await analyze(c);if(session&&(result.sourceId!==session.sourceId||result.auditId!==session.auditId))throw Error('Saved job fingerprints do not match; no handoff written');const blob=JSON.stringify(result,null,2)+'\n';if(out)await writeFile(out,blob,{flag:'wx'});else process.stdout.write(blob);
  if(fail&&(result.rows.some(r=>!manifest.clearStatuses.includes(r.status))||result.demand.some(g=>g.remaining>0||g.issues?.length)))process.exitCode=3;return}
  if(cmd!=='serve')throw Error(help);let port=manifest.port;
  if(args.length){if(args.length!==2||args[0]!=='--port'||!/^\d+$/.test(args[1])||Number(args[1])>65535)throw Error(help);port=Number(args[1])}

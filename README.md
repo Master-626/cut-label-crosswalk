@@ -42,3 +42,5 @@ This workbench is not a nester, SketchUp editor, stock purchaser, tolerance calc
 From the **source checkout**: `npm test` (Node 22), `python tools/package_smoke.py`, then `python tools/package.py` (Python 3.10+ for packaging). The smoke check builds two identical ZIPs and audits the example from one extracted kit. Verify downloaded bytes with the release's `SHA256SUMS.txt`. For browser tests, install development-only packages with `npm ci --ignore-scripts`, then run `npm run test:browser` with Chrome available; override `CHROME_PATH` if needed.
 
 [MIT license](LICENSE). Independent, AI-assisted project; not affiliated with OpenCutList or EZNESTING.
+
+**From bench to print:** pass the JSON from **Save session** directly to the audit or printable handoff command. The CLI recomputes both fingerprints before writing; the evidence-only export is not a resumable job.

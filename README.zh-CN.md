@@ -40,3 +40,5 @@ HTML 可单独打开、查看及打印。它从案例重新核算实物和需求
 **源码复验**：运行 `npm test`（Node 22），再用 Python 3.10+ 运行 `python tools/package_smoke.py` 和 `python tools/package.py`。烟雾测试两次打包、比对字节并运行解压后的案例；Release 的 `SHA256SUMS.txt` 可用于核对下载文件。浏览器测试另需 Chrome：`npm ci --ignore-scripts` 后执行 `npm run test:browser`；可设置 `CHROME_PATH`。
 
 [MIT 许可](LICENSE)。独立制作，开发使用了 AI 辅助，非 OpenCutList 或 EZNESTING 官方产品。
+
+**工作台转纸质交接：** Save session 保存的作业 JSON 可直接交给 audit 或打印命令，写入前会重新核对两个指纹。JSON packet 是证据报告，不能当成可继续编辑的作业。
