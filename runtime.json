@@ -1,0 +1,21 @@
+{
+  "title": "Cut Label Crosswalk",
+  "port": 8798,
+  "publicFiles": [
+    "index.html",
+    "src/app.mjs",
+    "src/engine.mjs",
+    "src/style.css",
+    "examples/case.json"
+  ],
+  "fileFields": {
+    "baseline": "text",
+    "candidate": "text",
+    "stock": "json",
+    "assignments": "json"
+  },
+  "clearStatuses": [
+    "allocated"
+  ],
+  "use": "baselineFile and candidateFile supply native OpenCutList CSV exports. stockFile and assignmentsFile accept your label observations and allocations as JSON."
+}

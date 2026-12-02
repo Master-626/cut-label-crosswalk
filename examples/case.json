@@ -1,0 +1,40 @@
+{
+  "title": "Alder Lane / reading cabinet",
+  "unit": "mm",
+  "scope": "complete",
+  "baseline": "﻿No.;Designation;Quantity;Length - raw;Width - raw;Thickness - raw;Length;Width;Thickness;Material type;Material name;Edge Length 1;Edge Length 2;Edge Width 1;Edge Width 2;Frontside;Backside;Grain\r\n12;Shelf blank;2;642 mm;276 mm;18 mm;642 mm;276 mm;18 mm;Sheet Goods;Baltic birch ply;Birch tape / 1 mm;;;;;;length\r\n14;Display side;1;748 mm;294 mm;18 mm;748 mm;294 mm;18 mm;Sheet Goods;Maple veneer ply;Birch tape / 1 mm;;;;Clear satin;;length\r\n15;Fascia;1;680 mm;72 mm;12 mm;680 mm;72 mm;12 mm;Sheet Goods;Baltic birch ply;Birch tape / 1 mm;;;;;;length\r\n16;Lower divider;1;412 mm;276 mm;18 mm;412 mm;276 mm;18 mm;Sheet Goods;Maple veneer ply;;;;;Clear satin;;length\r\n19;Back rail;1;616 mm;58 mm;12 mm;616 mm;58 mm;12 mm;Sheet Goods;Baltic birch ply;;;;;;;length\r\n",
+  "candidate": "﻿No.;Designation;Quantity;Length - raw;Width - raw;Thickness - raw;Length;Width;Thickness;Material type;Material name;Edge Length 1;Edge Length 2;Edge Width 1;Edge Width 2;Frontside;Backside;Grain\r\n42;Window shelf;1;642 mm;276 mm;18 mm;642 mm;276 mm;18 mm;Sheet Goods;Baltic birch ply;Birch tape / 1 mm;;;;;;length\r\n43;Alcove shelf;1;642 mm;276 mm;18 mm;642 mm;276 mm;18 mm;Sheet Goods;Baltic birch ply;Birch tape / 1 mm;;;;;;length\r\n44;Display side;2;748 mm;294 mm;18 mm;748 mm;294 mm;18 mm;Sheet Goods;Maple veneer ply;Birch tape / 1 mm;;;;Clear satin;;length\r\n45;Fascia;1;680 mm;72 mm;12 mm;680 mm;72 mm;12 mm;Sheet Goods;Baltic birch ply;;Birch tape / 1 mm;;;;;length\r\n16;Lower divider;1;396 mm;276 mm;18 mm;396 mm;276 mm;18 mm;Sheet Goods;Maple veneer ply;;;;;Clear satin;;length\r\n48;Map drawer front;1;290 mm;92 mm;12 mm;290 mm;92 mm;12 mm;Sheet Goods;Maple veneer ply;;;;;Shellac;;length\r\n",
+  "stock": [
+    {
+      "tag": "R-01",
+      "old": "12",
+      "stage": "edged"
+    },
+    {
+      "tag": "R-02",
+      "old": "12",
+      "stage": "cut"
+    },
+    {
+      "tag": "R-03",
+      "old": "14",
+      "stage": "edged"
+    },
+    {
+      "tag": "R-04",
+      "old": "15",
+      "stage": "edged"
+    },
+    {
+      "tag": "R-05",
+      "old": "16",
+      "stage": "cut"
+    },
+    {
+      "tag": "R-06",
+      "old": "19",
+      "stage": "cut"
+    }
+  ],
+  "assignments": []
+}

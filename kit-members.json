@@ -1,0 +1,22 @@
+{
+  "slug": "cut-label-crosswalk",
+  "members": [
+    "LICENSE",
+    "README.md",
+    "README.zh-CN.md",
+    "cli.mjs",
+    "runtime.json",
+    "index.html",
+    "src/app.mjs",
+    "src/engine.mjs",
+    "src/style.css",
+    "examples/case.json",
+    "docs/architecture.md",
+    "docs/research.md",
+    "docs/export-control.md",
+    "docs/media/cover.png",
+    "docs/media/workbench.png",
+    "tools/print-handoff.mjs"
+  ],
+  "version": "1.0.0"
+}

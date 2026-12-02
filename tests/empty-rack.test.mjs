@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';import path from 'node:path';import {fileURLToPath} from 'node:url';import {spawnSync} from 'node:child_process';
+test('empty physical rack is not a filled order',()=>{const d=mkdtempSync(path.join(tmpdir(),'empty-rack-'));try{
+ const c=JSON.parse(readFileSync(new URL('../examples/case.json',import.meta.url)));c.stock=[];c.assignments=[];const f=path.join(d,'case.json');writeFileSync(f,JSON.stringify(c));const r=spawnSync(process.execPath,[fileURLToPath(new URL('../cli.mjs',import.meta.url)),'audit',f,'--fail-on-findings'],{encoding:'utf8'});assert.equal(r.status,3,r.stderr);const result=JSON.parse(r.stdout);assert.equal(result.rows.length,0);assert.ok(result.demand.some(g=>g.remaining>0))
+ }finally{rmSync(d,{recursive:true,force:true})}});
