@@ -1,4 +1,5 @@
 import {analyze,inspectList} from './engine.mjs';
+import {handoffCsv} from './handoff.mjs';
 const $=id=>document.getElementById(id),obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x),own=(x,k)=>Object.hasOwn(x,k);
 const el=(t,s=null,c='')=>{const n=document.createElement(t);if(s!==null)n.textContent=String(s);if(c)n.className=c;return n;};
 const btt=(s,fn,c='')=>{const b=el('button',s,c);b.type='button';b.onclick=fn;return b;};
@@ -117,9 +118,8 @@ function inspection(row){
  }else{body.append(el('p',row.status==='blocked'?'Blocked: resolve missing or conflicting evidence before allocation.':'No allocation is available for this reference.','blocked-note'));}
  const full=named('details','full-evidence');full.append(el('summary','Inspect full source and compatibility evidence'));full.ontoggle=()=>{if(full.open&&!full.querySelector('pre'))full.append(el('pre',JSON.stringify({scope:c.scope,sourceId:rep.sourceId,tag:row.tag,original:row.before,candidates:row.candidates,evidence:row.evidence,assignment:row.assignment},null,2)));};body.append(full);panel.append(body);
 }
-function csv(v){let s=String(v??'');if(/^[=+@-]/.test(s.trimStart())||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
 $('export-json').onclick=()=>{if(!rep)return;dl('cut-label-shop-handoff.json',JSON.stringify({format:'cut-label-evidence',version:1,...rep},null,2),'application/json');say('Shop evidence packet download requested. All tags and revised demand included.');};
-$('export-csv').onclick=()=>{if(!rep)return;const out=[['record','physical_tag','old_part','stage','status','new_part','reviewer','note','quantity','allocated','open','evidence_json','source_id','audit_id']];for(const r of rep.rows)out.push(['tag',r.tag,r.old,r.stage,r.status,r.to,r.assignment?.reviewer,r.assignment?.note,'','','',JSON.stringify({before:r.before,candidates:r.candidates,details:r.evidence}),rep.sourceId,rep.auditId]);for(const d of rep.demand)out.push(['demand','','','','',d.to,'','',d.quantity,d.allocated,d.remaining,JSON.stringify(d),rep.sourceId,rep.auditId]);dl('cut-label-shop-handoff.csv','\uFEFF'+out.map(r=>r.map(csv).join(',')).join('\r\n'),'text/csv;charset=utf-8');say('CSV handoff download requested. Physical tags and demand rows are marked separately.');};
+$('export-csv').onclick=()=>{if(!rep)return;dl('cut-label-shop-handoff.csv',handoffCsv(rep),'text/csv;charset=utf-8');say('CSV handoff download requested. Physical tags and demand rows are marked separately.');};
 $('save-session').onclick=()=>{if(!rep)return;dl('cut-label-job-session.json',JSON.stringify({format:'cut-label-job',version:1,case:c,sourceId:rep.sourceId,auditId:rep.auditId},null,2),'application/json');dirty=false;say('Job session download requested. Keep the file to reopen your inventory.');};
 function validateSession(s){
  if(!obj(s)||s.format!=='cut-label-job'||s.version!==1||!obj(s.case)||!Array.isArray(s.case.stock)||!Array.isArray(s.case.assignments))throw Error('Not a version 1 Cut Label Crosswalk job.');
