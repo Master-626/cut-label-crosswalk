@@ -71,6 +71,42 @@ test('both raw and finished dimensions, material, four signed edges, two faces, 
     const c=demo();c.candidate=edit(c.candidate,'42',field,value);const a=assign(c,'R-01','42');const r=row(report(c,a));assert.equal(r.status,'blocked',field);assert.ok(r.candidates.some(x=>x.to==='42'&&!x.eligible),field);
   }
 });
+test('accepted singular and plural sheet-good types compare equally without changing source evidence',()=>{
+  for(const [oldType,newType] of [
+    ['Sheet Goods','Sheet Good'],['Sheet Good','Sheet Goods'],
+    ['sHeEt GoOd','SHEET GOODS'],['SHEET GOODS','sheet good'],
+    ['sheet goods','SHEET GOODS']
+  ]){
+    const c=demo();
+    c.baseline=edit(c.baseline,'12','Material type',oldType);
+    c.candidate=edit(c.candidate,'42','Material type',newType);
+    const original=JSON.stringify(c);
+    assert.deepEqual(inspectList(c.baseline).items.find(x=>x.id==='12').issues,[]);
+    assert.deepEqual(inspectList(c.candidate).items.find(x=>x.id==='42').issues,[]);
+    const q=report(c,assign(c,'R-01','42')),r=row(q),target=r.candidates.find(x=>x.to==='42');
+    assert.equal(r.status,'allocated',oldType+' → '+newType);
+    assert.equal(group(q).remaining,0);
+    assert.equal(r.before.type,oldType);
+    assert.equal(target.item.type,newType);
+    assert.deepEqual(target.differences,[]);
+    assert.equal(q.fingerprints.baseline,createHash('sha256').update(c.baseline).digest('hex'));
+    assert.equal(q.fingerprints.candidate,createHash('sha256').update(c.candidate).digest('hex'));
+    assert.equal(JSON.stringify(c),original);
+  }
+});
+test('sheet-good spelling equivalence does not accept unsupported material types',()=>{
+  for(const type of ['Solid Wood','Sheet Metal','Sheet Goodness','sheet-good','Panel','']){
+    for(const side of ['baseline','candidate','both']){
+      const c=demo();
+      if(side!=='candidate')c.baseline=edit(c.baseline,'12','Material type',type);
+      if(side!=='baseline')c.candidate=edit(c.candidate,'42','Material type',type);
+      const q=report(c,assign(c,'R-01','42'));
+      assert.equal(row(q).status,'blocked',side+': '+type);
+      assert.match(row(q).evidence.reason,/Material type missing or not a sheet-good panel/);
+      assert.equal(group(q).allocated,0);
+    }
+  }
+});
 test('missing data is not treated as bare wood or as an explicit grain observation',()=>{
   for(const [key,value] of [['Grain',''],['Grain','constructor'],['Grain','__proto__'],['Grain','maybe'],['Length - raw','~642 mm'],['Frontside','?'],['Edge Length 1','x'],['Quantity','1.5'],['Material type','Solid Wood']]){
     const c=demo();c.candidate=edit(c.candidate,'42',key,value);const q=analyze(c),r=row(q);

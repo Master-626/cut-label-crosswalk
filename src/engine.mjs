@@ -164,13 +164,15 @@ export function inspectList(data,unit='mm'){
   return {items,delimiter};
 }
 
+// Compare the two accepted sheet-good spellings without rewriting source evidence.
+const materialTypeKey=type=>type.toLowerCase().replace(/^sheet good$/,'sheet goods');
 function compare(old,item){
   const differences=[],unknowns=[...new Set([...old.issues.map(x=>'Old: '+x),...item.issues.map(x=>'New: '+x)])];
   for(const [a,label] of [['raw','Raw'],['finished','Finished']])old[a].forEach((v,i)=>{
     if(v!==null&&item[a][i]!==null&&Math.abs(v-item[a][i])>EPS)differences.push(label+' '+dimNames[i]);
   });
   if(old.material && item.material && old.material!==item.material)differences.push('Material name');
-  if(old.type&&item.type&&old.type.toLowerCase()!==item.type.toLowerCase())differences.push('Material type');
+  if(old.type&&item.type&&materialTypeKey(old.type)!==materialTypeKey(item.type))differences.push('Material type');
   const sameCore=!differences.length;
   for(const [a,keys] of [['edges',edgeNames],['faces',faceNames]])
     keys.forEach((key,i)=>{if(old[a][i]!==null && item[a][i]!==null && old[a][i]!==item[a][i])differences.push(key);});
